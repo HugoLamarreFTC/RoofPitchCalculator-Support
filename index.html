@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roof Pitch Calculator — Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAFAF8;
+      --surface: #FFFFFF;
+      --text: #1A1A1A;
+      --text-secondary: #6B6B6B;
+      --accent: #0A84FF;
+      --accent-soft: #E8F2FF;
+      --border: #E8E8E6;
+      --radius: 14px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 80px 24px 120px;
+    }
+
+    /* ── Header ── */
+    .header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .app-icon {
+      width: 88px;
+      height: 88px;
+      border-radius: 20px;
+      margin: 0 auto 24px;
+      display: block;
+      box-shadow: 0 8px 32px rgba(10, 132, 255, 0.2);
+    }
+
+    .header h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 700;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .header .tagline {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      font-weight: 300;
+    }
+
+    /* ── Contact card ── */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 32px;
+    }
+
+    .contact-card h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .contact-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .email-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .email-link:hover {
+      background: #D4E8FF;
+      transform: translateY(-1px);
+    }
+
+    .email-link svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ── FAQ ── */
+    .faq { margin-bottom: 32px; }
+
+    .faq h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 8px;
+      overflow: hidden;
+      transition: box-shadow 0.2s;
+    }
+
+    details[open] {
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    summary {
+      padding: 18px 24px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: '+';
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      font-weight: 300;
+      transition: transform 0.2s;
+    }
+
+    details[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    details .answer {
+      padding: 0 24px 18px;
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+      line-height: 1.7;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      padding-top: 48px;
+      border-top: 1px solid var(--border);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 500px) {
+      .page { padding: 48px 18px 80px; }
+      .header h1 { font-size: 1.6rem; }
+      .contact-card, details { padding: 24px; }
+      summary { padding: 16px 20px; }
+      details .answer { padding: 0 20px 16px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- ━━ Header ━━ -->
+    <header class="header">
+      <img class="app-icon" src="AppIconRoof.png" alt="Roof Pitch Calculator icon">
+      <h1>Roof Pitch Calculator</h1>
+      <p class="tagline">Calculate roof pitch, rafter lengths &amp; material estimates against IRC &amp; NBC building codes.</p>
+    </header>
+
+    <!-- ━━ Contact ━━ -->
+    <section class="contact-card">
+      <h2>Get in Touch</h2>
+      <p>Have a question, found a bug, or want to request a feature? We typically respond within 24&nbsp;hours.</p>
+      <a class="email-link" href="mailto:forthemcreation@gmail.com">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        forthemcreation@gmail.com
+      </a>
+    </section>
+
+    <!-- ━━ FAQ ━━ -->
+    <section class="faq">
+      <h2>Frequently Asked Questions</h2>
+
+      <details>
+        <summary>Which building codes are supported?</summary>
+        <div class="answer">Roof Pitch Calculator checks your pitch against two major building code standards: the <strong>International Residential Code (IRC)</strong> for the United States and the <strong>National Building Code of Canada (NBC)</strong>. When you select a roofing material, the app tells you whether your pitch meets the code-required minimum.</div>
+      </details>
+
+      <details>
+        <summary>Can I switch between imperial and metric units?</summary>
+        <div class="answer">Yes. Tap the unit toggle to switch between imperial (feet + inches) and metric (centimetres / metres) at any time. All internal calculations are performed in imperial and converted for metric display, so results stay consistent regardless of which unit system you prefer.</div>
+      </details>
+
+      <details>
+        <summary>How does the pitch calculation work?</summary>
+        <div class="answer">Enter any two of the three pitch parameters — <strong>rise</strong>, <strong>run</strong>, or <strong>angle</strong> — and the app automatically computes the third. You can also tap one of the common pitch presets (2/12 through 12/12) to fill in rise and run instantly.</div>
+      </details>
+
+      <details>
+        <summary>What are rafter length and roof height?</summary>
+        <div class="answer">Once you have a pitch defined, enter either the <strong>building span</strong> (wall-to-wall distance) or the <strong>rafter length</strong>, and the app computes the other along with the <strong>roof height</strong> (peak above the wall plate). These values help you estimate lumber lengths and overall roof geometry.</div>
+      </details>
+
+      <details>
+        <summary>How does the material estimate work?</summary>
+        <div class="answer">When you have a pitch, building dimensions, and a roof length entered, the app calculates the total <strong>roof area</strong>, converts it to <strong>roofing squares</strong> (1 square = 100 sq ft), and estimates the number of <strong>shingle bundles</strong> needed. You can adjust the bundles-per-square (default 3) and waste percentage (default 10%) to match your specific shingle product and roof complexity.</div>
+      </details>
+
+      <details>
+        <summary>What is the building type toggle for?</summary>
+        <div class="answer">Switching between <strong>Residential</strong> and <strong>Commercial</strong> changes the applicable building code reference (e.g., IRC to IBC in the US, or NBC Part 9 to Part 5 in Canada) and filters the available roofing materials. Commercial-only materials like TPO, EPDM, and PVC single-ply membranes only appear when Commercial is selected.</div>
+      </details>
+
+      <details>
+        <summary>Can I save and review past calculations?</summary>
+        <div class="answer">Yes. Every calculation can be saved to your history (up to the 50 most recent entries). You can review past results at any time, and clear individual entries or the entire history whenever you like.</div>
+      </details>
+
+      <details>
+        <summary>Does the app need an internet connection?</summary>
+        <div class="answer">No. Roof Pitch Calculator is fully offline. All building code data, roofing material minimums, and calculations are built into the app. No account, login, or network connection is required.</div>
+      </details>
+
+      <details>
+        <summary>Is my data private?</summary>
+        <div class="answer">Yes. All data stays entirely on your device. The app does not collect, transmit, or share any personal information. There are no analytics, tracking SDKs, or advertising frameworks. See our privacy policy for full details.</div>
+      </details>
+
+      <details>
+        <summary>The app crashed — what should I do?</summary>
+        <div class="answer">First, make sure you're running the latest version from the App Store. If the issue persists, please email us at <strong>forthemcreation@gmail.com</strong> with your device model and iOS version so we can investigate.</div>
+      </details>
+
+    </section>
+
+    <!-- ━━ Footer ━━ -->
+    <footer>
+      <p>&copy; 2026 ForThemCreation. All rights reserved.</p>
+    </footer>
+
+  </div>
+</body>
+</html>
